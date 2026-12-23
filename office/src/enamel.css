@@ -1,0 +1,75 @@
+/* Keep large embedded PNGs on the declaration itself. CSS variables can
+   exceed the browser's substitution limit in the single-file build. */
+.face>span{background-image:url('../assets/edition/staff.png')}
+.enamel{display:inline-block;position:relative;overflow:hidden;flex:0 0 auto;width:1.46em;height:1.46em;vertical-align:middle;pointer-events:none;filter:drop-shadow(0 .048em .032em #63370f34)}
+.enamel:after{content:'';position:absolute;inset:0;background-image:url('../assets/edition/instruments.png');background-repeat:no-repeat;background-size:327% 327%;background-position:var(--x) var(--y)}
+.glyph0,.glyph3,.glyph6{--x:3%}.glyph1,.glyph4,.glyph7{--x:50%}.glyph2,.glyph5,.glyph8{--x:96.8%}
+.glyph0,.glyph1,.glyph2{--y:4%}.glyph3,.glyph4,.glyph5{--y:50%}.glyph6,.glyph7,.glyph8{--y:96.6%}
+.glyph7{--x:49.2%}.glyph8{--x:96.3%}
+.enamel.glyph0{width:2.12em;height:2.12em}
+.enamel.glyph4{width:1.77em;height:1.77em}
+.enamel.glyph3{--y:51.2%}
+.actor .headnote{background:transparent;box-shadow:none;border:0;width:2.03em;height:2.03em;filter:drop-shadow(0 4px 2px #4b1d1461)}
+.actor .headnote:before,.actor .headnote:after{display:none}
+.headnote .enamel{width:100%;height:100%}
+.plate.brand{box-shadow:0 3px 0 #9e714b,0 8px 16px #00181b4a,inset 0 -2px #dfc091}
+@media(max-width:1010px){
+ .enamel.glyph0{width:1.78em;height:1.78em}
+ .resources .enamel,.date .enamel,.plate.todo .enamel{width:1.26em;height:1.26em}
+}
+@media(max-width:650px){.enamel.glyph0,.enamel.glyph4{width:1.52em;height:1.52em}.resources .enamel{width:1.14em;height:1.14em}}
+
+
+/* The digital chrome uses the same warm lacquer, gold edge and teal ink
+   as the wood trim. All numbers, button labels and names remain live. */
+:root{--paper:#fff2d9;--ink:#113b3d;--deep:#064e50}
+.plate:not(.go){background:linear-gradient(180deg,#fffae9 0%,#fff2d7 57%,#f8dfb8 100%);border-color:#fff8df;box-shadow:0 2px 0 #a37541,0 6px 11px #00141663,inset 0 0 0 1px #ffe4b0,inset 0 -2px 1px #dca77370}
+.plate.go{background:linear-gradient(#117074,#075253 66%,#084145);border-color:#ffe9bd;box-shadow:0 3px 0 #957346,0 6px 12px #01171969,inset 0 1px 2px #62c9bba6,inset 0 -3px #003d3c}
+.plate.brand{padding-left:.7em;gap:.575em}
+.plate i{height:1.27em;background:#b69258;box-shadow:1px 0 #fffaeb}
+.timebar>.seg{background:#f2dab6;box-shadow:inset 0 1px 2px #8c5b2585,0 1px #fff7de}
+.seg button[aria-pressed=true]{background:linear-gradient(#136769,#094346);box-shadow:inset 0 1px #7ebbb3,0 1px 2px #583e20}
+.plate:not(.go):hover{filter:brightness(1.035)}
+.portrait .face,.speaker .face,.together .face{border-color:#ffe7b7;box-shadow:0 0 0 1px #ad8346,0 .25em .46em #132c2c57,inset 0 0 13px #51351b33}
+.portrait:hover .face{border-color:#ffcc52}
+.face span{transform:scale(1.077) translateY(2%)}
+.portrait b,.actor .nametag{background:linear-gradient(180deg,#164e4c,#082f34);box-shadow:inset 0 1px #d4ffdf24,0 .19em .32em #02272947}
+.actor .nametag{border:1.5px solid #fff0ca}
+.actor:hover .nametag{background:#fff2c9;color:#10474a}
+.actor .headnote{width:2.32em;height:2.32em}
+.actor .headnote:hover{scale:1.11}
+.actor .enamel{filter:none}
+.panel{background:linear-gradient(170deg,#fff6e2,#fff0d6 58%,#f6ddba);box-shadow:0 4px 0 #b68750,0 21px 48px #021f2260,inset 0 0 0 1px #ebca8b,inset 0 -3px 2px #d1ae7454}
+.panel .close{top:13px;right:14px;width:31px;height:31px;background:#f4e2c3;box-shadow:0 2px 0 #dbc092,inset 0 1px #fffae8;z-index:1}
+.panel .close:hover{background:#fffdf2}
+.panel h2 .enamel{width:1.47em;height:1.47em}
+.speaker{position:relative;min-height:75px;gap:14px}
+.speaker .face{width:76px;border-width:3px}
+.speaker h2{font-size:24px;letter-spacing:.04em}
+.speaker>div:nth-child(2){position:relative;z-index:1;max-width:150px}
+.speaker span:not(.face){color:#476568}
+.vignette{position:absolute;right:24px;top:50%;width:92px;aspect-ratio:1;transform:translateY(-48%) rotate(-5deg);filter:drop-shadow(0 5px 3px #48271026);background-repeat:no-repeat;background-size:200% 200%;background-image:url('../assets/edition/stories.png');pointer-events:none}
+.vignette1{background-position:100% 0}
+.vignette2{background-position:0 100%}
+.vignette3{background-position:100% 100%}
+.say{border:1px solid #efd5ae;background:#fffbef;box-shadow:0 2px 1px #9b69341a;position:relative}
+.speaker+.say:after{content:"";position:absolute;top:-7px;left:33px;transform:rotate(45deg);width:12px;height:12px;background:#fffbef;border-left:1px solid #efd5ae;border-top:1px solid #efd5ae}
+.say h3{color:#0c5856}
+.choice{background:linear-gradient(#fff7e5,#f8e1bc);box-shadow:0 2px #d6b384,inset 0 1px white;border-color:#dfc197}
+.choice.preferred,.solid{background:linear-gradient(175deg,#126565,#064246);border-color:#075050;box-shadow:0 2px 0 #023231,inset 0 1px 1px #6daaa0}
+.choice.preferred:hover,.solid:hover{background:#127273}
+.choice.preferred small{color:#bfebe3}
+.choice:focus-visible,.choice:hover{outline:2px solid #e0ab51;outline-offset:1px}
+.choice strong{font-size:16px}
+.choice small{font-weight:500}
+@media(max-width:1010px){.date .enamel{display:none}}
+@media(max-width:840px),(max-height:620px){
+ .speaker{min-height:56px;gap:11px}.speaker .face{width:52px}.speaker h2{font-size:20px}
+ .vignette{width:63px;right:28px}
+ .speaker>div:nth-child(2){max-width:140px}
+ .choice strong{font-size:14px}
+ .speaker+.say:after{left:21px}
+}
+@media(max-width:350px),(max-height:440px){.vignette{display:none}}
+@media(max-width:650px){.actor .headnote{width:2.02em;height:2.02em}}
+

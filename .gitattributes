@@ -1,0 +1,2 @@
+# Keep standalone game bundles byte-identical when checking out on Windows.
+/*.html -text -diff linguist-generated=true
