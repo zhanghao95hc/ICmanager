@@ -1,16 +1,20 @@
+import {candidates,newOffice,personnelBill,weekOffice,newJob,crowd,deposit} from './operations.js'
 export const people=[
   {name:'林岚',role:'架构与产品',color:'#fbb16b',hobby:'上午先把电话打完，下午才好安心看规格。',order:'去窗边回电',spot:'window',tag:'正和客户通话'},
   {name:'周遥',role:'数字设计',color:'#80b9df',hobby:'我把每版控制核的波形都留着，有些错误会隔几个月再冒出来。',order:'到白板讲方案',spot:'board',tag:'正在整理控制核'},
   {name:'许宁',role:'验证工程师',color:'#c5abd9',hobby:'每次回片，我第一件事就是查休眠唤醒后的第一笔数据。',order:'到实验台测样',spot:'lab',tag:'正在复核样片'},
   {name:'陈澈',role:'后端与测试',color:'#a6c68c',hobby:'这是第一版没能唤醒的板子。后来我们发现，延一个时钟再读就好了。',order:'带旧板去讨论区',spot:'meet3',tag:'正在检查接线'}
 ];
+export const roster=s=>[...people,...s.hires.map(({k})=>candidates[k])]
 export const storyTitle=['客户来电','交接与量产','中秋这一周','一起复盘'];
-export const initial=()=>({week:10,t:0,cash:146,morale:75,plan:null,noise:null,gift:null,credit:null,board:null,reviewStep:0,log:[],closed:false,free:false});
+export const initial=()=>({...newOffice(),week:10,t:0,cash:146,morale:75,plan:null,noise:null,gift:null,credit:null,board:null,reviewStep:0,log:[],closed:false,free:false});
 export const dayNames=['周一','周二','周三','周四','周五'];
 export const plans={mentor:'陈澈接班',external:'外部专家',pass:'婉拒评审'};
 export const gifts={party:'午间月饼桌',parcel:'节日礼盒',rest:'留白休息'};
 export const noises={screen:'加装隔音板',quiet:'周三安静时段',none:'保持现状'};
 export function schedule(s,i) {
+ if(i>=4)return newJob(s,i)
+ if(s.week>=14)return ['客户与交付','控制核维护','回归测试','样片分析'][i]
  const p=s.plan;
  const list=[
    ['接洽中秋评审','整理控制核','复核低温波形','确认量产资料'],
@@ -25,7 +29,7 @@ export function tasks(s){
  if(s.closed)return a;
  if(s.week===10&&!s.plan)a.push({key:'review',id:[0,2,3][s.reviewStep],title:['中秋那周的评审','谁能接替许宁？','陈澈的第一次演示'][s.reviewStep],icon:'!',desc:'第 12 周客户评审，收入 70 万。许宁已批假。'});
  if(s.week===10&&!s.noise)a.push({key:'noise',id:2,title:'窗边的讨论声',icon:'?',desc:'安排一段不被打断的复核时间。'});
- if(s.week===11&&!s.gift)a.push({key:'gift',id:1,title:'今年中秋怎么过？',icon:'?',desc:'给 4 位同事挑个过节方式。'});
+ if(s.week===11&&!s.gift)a.push({key:'gift',id:1,title:'今年中秋怎么过？',icon:'?',desc:'给同事们挑个过节方式。'});
  if(s.week===12&&!s.board)a.push({key:'board',id:3,title:'这块坏板，留着吗？',icon:'?',desc:'第一块测试板该放在哪里？'});
  if(s.week===13&&!s.credit)a.push({key:'credit',id:0,title:'项目通告怎么写？',icon:'!',desc:'核对并发布这次项目的贡献记录。'});
  if(s.week===13&&s.credit==='single')a.push({key:'correct',id:3,title:'演示里怎么没我？',icon:'!',desc:'陈澈想和你核对评审纪要。'});
@@ -45,6 +49,15 @@ export function speech(s,key){
  }
 }
 export function resultFor(s,id){
+ if(id>=4){
+   const h=s.hires[id-4],p=candidates[h.k],age=s.week-h.joined
+   if(crowd(s).extra&&s.morale<60)return '每次起身都得让旁边的人挪椅子。再这样挤下去，我们能考虑搬到隔壁吗？'
+   if(age===0)return p.hobby
+   if(age===1)return people[p.mentor].name+'带我过了一遍流程。下周就可以独立做'+p.task+'了。'
+   if(h.k===0&&age>=4)return '适配板送到客户手上了，他们保留了原来的接口，省了重新布线的时间。'
+   return '这周我负责'+p.task+'。'+p.hobby
+ }
+ if(s.week>=14)return people[id].hobby
  if(id===3){
   if(s.credit==='correct')return '新纪要收到了，上面有我负责的那一段。谢谢你愿意把记录翻出来再看一遍。';
   if(s.credit==='refuse')return '那天我从第一张图讲到最后一张。通告上找不到我的名字，下次我会先问清楚再接。';
@@ -68,7 +81,7 @@ export function resultFor(s,id){
 const decisions={
  ask:['林岚请你和许宁商量替补'],invite:['许宁邀请陈澈讨论交接'],mentor:['预约第 11 周带教，保留许宁假期'],external:['预约外部专家，保留许宁假期'],pass:['林岚回电婉拒评审'],
  screen:['工位隔音板安装完成',-3,5],quiet:['全员约定周三安静时段',0,3],none:['噪声问题暂缓',0,-3],
- party:['已安排午间月饼桌'],parcel:['已预订四份礼盒'],rest:['中秋自由安排'],
+ party:['已安排午间月饼桌'],parcel:['已为团队预订礼盒'],rest:['中秋自由安排'],
  display:['旧板装框留念',-1,3],train:['白板旁增加教学样板',0,1],
  both:['四位同事的贡献都已入档',0,4],single:['通告只列出林岚，陈澈有话要说',0,-5],
  correct:['陈澈确认更正，署名争议已解决',0,5],refuse:['署名争议尚未解决'],photo:['约好到圆桌合影',0,2]
@@ -91,15 +104,17 @@ export function weekBill(s){
    if(s.plan==='external')line('外部专家出席',-24);
    if(s.gift)line(gifts[s.gift],s.gift==='rest'?0:-2,{party:4,parcel:3,rest:1}[s.gift]);
  }
- line('四人工资和固定开支',-16);
+ line('创始团队工资和固定开支',-16);
+ personnelBill(s,line);
  if(s.week===11)line('北岭冷链验收尾款',310);
+ if(s.week===11&&s.moving==='reserved')line('回款后支付套间初款',-deposit)
  if(s.week===12&&s.plan&&s.plan!=='pass')line('接口评审回款',70);
  return entries
 }
 export function settle(s){
  if(s.closed||tasks(s).length)return s;
  const bills=weekBill(s),done=s.week===13;
- return {...s,week:done?13:s.week+1,t:0,closed:done,log:[...s.log,...bills],
+ return {...s,...weekOffice(s),week:done?13:s.week+1,t:0,closed:done,log:[...s.log,...bills],
   cash:s.cash+bills.reduce((a,b)=>a+b.money,0),morale:Math.min(100,s.morale+bills.reduce((a,b)=>a+b.mood,0))}
 }
 

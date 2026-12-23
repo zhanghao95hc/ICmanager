@@ -26,8 +26,9 @@ const lighting=/* glsl */`
   outgoingLight += smoothstep(2.54,3.95,-pos.z)*vec3(.031,.045,.054)*upper;
   outgoingLight += vec3(.025,.023,.021) * max(0., dot(wn,vec3(.14,.78,-.6)))*upper;
 `
+const finished=new WeakSet()
 export function finishMaterials(scene) {
- const done = new Set()
+ const done = finished
  scene.traverse(mesh=>{
   const mat=mesh.material
   if(!mat?.isMeshStandardMaterial||done.has(mat))return

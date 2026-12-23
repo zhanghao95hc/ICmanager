@@ -4,7 +4,7 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {PI, V, sin, cos, ball, tube, group, box, ring, batch, cyl} from './art.js'
 const ink=0x321f21,cream=0xfff7e3, peach=0xffb586, ear=0xe69068
-const cocoa=[0x7e3922,0x292632,0x40272b,0x542e24], highlights=[0xb45c32,0x514a53,0x724642,0x92553f]
+const cocoa=[0x7e3922,0x292632,0x40272b,0x542e24,0x512716,0x25212a,0x201827,0x843b23,0x271f22,0xa99c95], highlights=[0xb45c32,0x514a53,0x724642,0x92553f,0x9b5030,0x554350,0x674140,0xc57643,0x78534d,0xffefda]
 const TAU=PI*2, sq=x=>x*x, clamp=x=>Math.min(1,Math.max(0,x))
 function patch(n,m,fn,flip=false){
   const pos=[],colors=[],idx=[]
@@ -66,7 +66,7 @@ function hair(g,id) {
     },true))
   }
   const fringe=(a,b,c,d,w,r=1,shine=.35)=>curl([a,b,c,d],w,r,shine)
-  if(id===0){
+  if([0,4,8].includes(id)){
     // Curled-under bob. The lobes wrap around the nape and end near the jaw.
     for(let j=0;j<13;j++){
       const a=1.094+j*(TAU-2.188)/12,dx=sin(a),dz=cos(a)
@@ -78,24 +78,39 @@ function hair(g,id) {
     fringe([.133,.508,.116],[-.095,.427,.343],[-.29,.152,.376],[-.55,.123,.19],.154,.73,.45)
     fringe([.102,.544,.175],[-.127,.483,.347],[-.359,.238,.354],[-.556,.219,.151],.125,.582,.49)
     fringe([.105,.51,.225],[.225,.441,.347],[.342,.249,.329],[.45,.18,.245],.071,.6,.52)
+    if(id===4){
+      ball(g,.346,-.294,-.275,.127,.092,.139,0xf1b02f)
+      ball(g,.395,-.486,-.316,.169,.271,.195,cocoa[id],24).rotation.z=.31
+    }
+    if(id===8)for(let i=-3;i<=3;i++){
+      const x=.064*i
+      fringe([x,.483,.164],[x,.416,.348],[x,.24,.433],[x,.148,.453],.05,.76,.3)
+    }
     for(let i=0;i<2;i++){
       const bar=group(g,.324+i*.034,.321-i*.062,.427-i*.013,.58)
       bar.rotation.z=.55
-      box(bar,0,0,0,.159,.043,.033,0xffb535,.014)
+      box(bar,0,0,0,.159,.043,.033,id===8?0xff7e81:0xffb535,.014)
       box(bar,-.014,.011,.019,.1,.008,.004,0xffec8b)
     }
-  }else if(id===2){
+  }else if(id===2||id===6){
     for(let sign of [-1,1]){
       fringe([.044,.521,.163],[sign*.202,.431,.31],[sign*.33,.249,.324],[sign*.49,.157,.125],.116,.82,.28)
       curl([[.04,.436,.222],[.19*sign,.322,.395],[.358*sign,.163,.301],
         [.417*sign,-.101,.159],[.361*sign,-.261,.217]],.044,.71,.31)
       curl([[.077*sign,.541,.106],[.072*sign,.414,.322],[.095*sign,.251,.427],[.051*sign,.14,.447]],.027,.75,.42)
     }
+    if(id===6){
+      const tie=group(g,.031,.533,-.317)
+      for(const sign of [-1,1])ball(tie,sign*.129,.035,0,.15,.084,.081,0x15b3a7).rotation.z=sign*.5
+      ball(tie,.071,-.33,-.195,.227,.472,.203,cocoa[id],26).rotation.x=.23
+      curl([[.012,.482,-.283],[.107,.487,-.558],[.124,.136,-.644],[.176,-.356,-.405]],.213,.858,.4)
+    }else{
     const bun=group(g,0,.652,-.129);bun.rotation.z=-.226
     ball(bun,0,.021,0,.247,.214,.238,cocoa[2],30)
     for(let i=-2;i<3;i++)ball(bun,i*.07,.032,.001,.108,.213-.011*sq(i),.241-.022*sq(i),i%2?0x4b2c2d:cocoa[2],20).rotation.z=.107*i
     for(let j=0;j<13;j++)ball(bun,sin(j*TAU/13)*.199,-.107,cos(j*TAU/13)*.199,.076,.059,.068,j%2?0xbb89cd:0xd4a5ef).rotation.x=.4
     ball(bun,.186,-.092,.151,.041,.04,.036,0xffcc70)
+    }
   }else{
     const f=id===1?1:-1
     // Short side parts shaped into a wavy quiff, with one flyaway.
@@ -122,7 +137,7 @@ function hair(g,id) {
 
 
 export function makeHead(g,id){
-  const girl=id===2||id===0,h=cocoa[id],happy=id===0||id===3
+  const girl=[0,2,4,6,8].includes(id),h=cocoa[id],happy=id===0||id===3
   const base=new T.Color(0xffc498),pink=new T.Color(0xf37855)
   const face=patch(88,60,(a,b)=>{
     const phi=TAU*a,lat=PI*.9998*b+.0001
@@ -159,7 +174,7 @@ export function makeHead(g,id){
       const x=s*(.224+.032*k),y=-.122-.021*(k%2)
       ball(g,x,y,surface(x,y),.006,.006,.005,0xd98961,9)
     }
-    if(id===1) {
+    if([1,7,9].includes(id)) {
       const specs=group(g,.188*s,-.054,.466,.145*s)
       ring(specs,0,0,0,.149,.013,0x272127)
       tube(g,[[s*.338,-.031,.443],[s*.421,-.007,.354],[s*.487,.007,.033]],.012,ink)
@@ -167,7 +182,7 @@ export function makeHead(g,id){
       tube(specs,[[.05,.133,.007],[.087,.113,.01],[.112,.088,.009]],.005,0x796359)
     }
   }
-  if(id===1)tube(g,[[-.057,-.024,.489],[0,-.009,.503],[.057,-.024,.489]],.014,0x211e23)
+  if([1,7,9].includes(id))tube(g,[[-.057,-.024,.489],[0,-.009,.503],[.057,-.024,.489]],.014,0x211e23)
   ball(g,0,-.132,.445,.033,.026,.028,0xffb074,18)
   if(happy){
     const mouth=patch(26,6,(t,p)=>{

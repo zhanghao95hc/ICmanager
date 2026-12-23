@@ -2,7 +2,7 @@ import * as T from "three";
 import {PI,sin,cos,V,box,ball,group,cyl,ring,art,tube,link,batch,ao,metal,ink} from "./art.js";
 
 const skin=0xffb27b,palm=0xffbe8b
-const colors=[0xe36829,0x396fba,0xba85d8,0x6aab89],dark=[0xb34221,0x284983,0x8557a8,0x286459],pants=[0xe7c395,0x374155,0x584562,0x424d53]
+const colors=[0xe36829,0x396fba,0xba85d8,0x6aab89,0xf2ac34,0xcf4326,0x17897f,0x344572,0xf48b77,0x855178],dark=[0xb34221,0x284983,0x8557a8,0x286459,0xce711b,0x80201a,0x205747,0x1e2344,0xcb525a,0x50265a],pants=[0xe7c395,0x374155,0x584562,0x424d53,0x4b5356,0x444e61,0x5e4e46,0x8c6441,0x424259,0x454455]
 const white=0xfff7df,brass=0xffbc55
 const Y=new V(0,1,0)
 import {makeHead,tailoredBody} from './sculpt.js'
@@ -13,7 +13,7 @@ function torsoModel(b,id) {
   const seam=ring(b,0,.028,0,.254,.015,hem)
   seam.rotation.x=PI/2;seam.scale.y=.842
   cyl(b,0,.537,0,.113,.178,skin)
-  if(id===1){
+  if(id===1||id===7){
     ring(b,0,.464,-.001,.213,.071,edge).rotation.x=PI/2
     ball(b,0,.352,-.174,.25,.179,.13,c)
     tube(b,[[-.203,.409,-.208],[0,.482,-.283],[.203,.409,-.208]],.032,edge)
@@ -25,30 +25,30 @@ function torsoModel(b,id) {
     }
     box(b,0,.135,.199,.253,.132,.043,0x3267b1,.019)
   }else{
-    if(id===0){
+    if(id===0||id===8){
       box(b,0,.258,.192,.206,.461,.053,white,.022)
       for(let s of [-1,1]){
-        tube(b,[[s*.168,.467,.122],[s*.109,.342,.19],[s*.117,.069,.197],[s*.15,.015,.172]],.023,0xf88739)
+        tube(b,[[s*.168,.467,.122],[s*.109,.342,.19],[s*.117,.069,.197],[s*.15,.015,.172]],.023,id===8?0xffaa8b:0xf88739)
         const pocket=group(b,s*.175,.213,.163,.65*s)
-        box(pocket,0,0,0,.113,.107,.033,0xce5422,.015)
+        box(pocket,0,0,0,.113,.107,.033,edge,.015)
         box(pocket,0,.048,.016,.128,.038,.029,0xfc833b,.01)
         ball(pocket,0,.039,.033,.012,.012,.007,brass)
         box(b,s*.131,.418,.173,.117,.155,.051,c,.019).rotation.z=-s*.62
       }
     }
-    if(id===2){
-      ring(b,0,.458,.008,.177,.06,0xd198df).rotation.x=PI/2
+    if([2,4,6].includes(id)){
+      ring(b,0,.458,.008,.177,.06,id===2?0xd198df:c).rotation.x=PI/2
       for(let k=-5;k<=5;k++){
         const a=k*.242
-        tube(b,[[sin(a)*.267,.053,cos(a)*.219],[sin(a)*.271,.085,cos(a)*.222]],.005,0xddade2)
+        tube(b,[[sin(a)*.267,.053,cos(a)*.219],[sin(a)*.271,.085,cos(a)*.222]],.005,id===2?0xddade2:edge)
       }
     }
-    if(id===3){
+    if([3,5,9].includes(id)){
       for(let s of [-1,1]){
         const lapel=group(b,s*.112,.42,.177,s*.19)
         lapel.rotation.z=-s*.6
         box(lapel,0,0,0,.147,.157,.054,white,.018)
-        box(lapel,0,.014,.007,.12,.149,.056,0x8bc9a7,.015)
+        box(lapel,0,.014,.007,.12,.149,.056,id===3?0x8bc9a7:c,.015)
       }
       for(let n=0;n<2;n++)ball(b,0,.32+n*.068,.212,.015,.015,.012,white)
     }

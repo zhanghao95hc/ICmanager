@@ -7,11 +7,11 @@ const assert = require('node:assert/strict')
 const entry = resolve(__dirname,'../../流片前夜_正式美术试玩.html')
 const doc = readFileSync(entry, 'utf8')
 const png = name=>readFileSync(resolve(__dirname,'../assets',name+'.png')).toString('base64')
-for (const file of ['instruments','leaves','panorama','staff','stories','surfaces','workshop']){
+for (const file of ['catalog','hires','instruments','leaves','panorama','staff','stories','surfaces','workshop']){
   assert(doc.includes(png('edition/'+file)),file+' missing from standalone HTML')
 }
 for (const old of ['team','materials']) assert(!doc.includes(png(old)),old+' still included')
-console.log('PASS seven art atlases, both previous PNGs excluded')
+console.log('PASS nine art atlases, both previous PNGs excluded')
 ;(async()=>{
   const b=await chromium.launch({channel:'chrome',headless:true})
   try{
